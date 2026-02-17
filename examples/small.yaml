@@ -1,0 +1,62 @@
+system:
+  processors:
+    - id: P0
+      dvfs_levels: [1.0, 0.8, 0.6]
+      power_factors: [1.0, 0.7, 0.5]
+    - id: P1
+      dvfs_levels: [1.0, 0.75]
+      power_factors: [1.0, 0.65]
+  buses:
+    - id: B0
+    - id: B1
+
+graphs:
+  - id: G0
+    period: 50
+    instances: 2
+    tasks:
+      - id: T0
+        wcet:
+          P0: 10
+          P1: 14
+      - id: T1
+        wcet:
+          P0: 7
+          P1: 8
+    messages:
+      - id: M0
+        from: T0
+        to: T1
+        comm:
+          B0: 3
+          B1: 2
+
+  - id: G1
+    period: 30
+    instances: 3
+    tasks:
+      - id: A0
+        wcet:
+          P0: 6
+          P1: 7
+      - id: A1
+        wcet:
+          P0: 9
+          P1: 11
+      - id: A2
+        wcet:
+          P0: 5
+          P1: 6
+    messages:
+      - id: N0
+        from: A0
+        to: A1
+        comm:
+          B0: 2
+          B1: 2
+      - id: N1
+        from: A1
+        to: A2
+        comm:
+          B0: 2
+          B1: 3
